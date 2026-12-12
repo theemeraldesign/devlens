@@ -193,10 +193,17 @@ npm test
 - [Product roadmap](docs/ROADMAP.md)
 - [Release notes](docs/RELEASE.md)
 - [Screenshot guide](docs/SCREENSHOTS.md)
+- [Terms of service](https://devlens.cc.cd/terms)
+- [Privacy policy](https://devlens.cc.cd/privacy)
 
 ## Project status
 
 DevLens is available at **[devlens.cc.cd](https://devlens.cc.cd)**. The application is actively maintained, with automated checks covering builds, unit tests and browser workflows.
+
+## Legal
+
+- [Terms of service](https://devlens.cc.cd/terms)
+- [Privacy policy](https://devlens.cc.cd/privacy)
 
 ## License
 
