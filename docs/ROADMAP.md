@@ -14,7 +14,7 @@ This file is the release acceptance checklist. It separates implemented product 
 | Utilities | Implemented | JSON formatter/diff, XML formatter, JWT inspector, Base64, URL encode/decode, UUID and cURL import/export have unit coverage. |
 | Security | Implemented | Worker authentication and rate limiting, signed gateway envelopes, guarded outbound fetch, SSRF protections, redirect blocking, sanitisation and bounded payloads are in place. |
 | Experience | In release checks | Responsive layouts, reduced-motion behavior, visible focus, modal keyboard handling and a workspace skip link are covered by browser checks. |
-| Portfolio documentation | In progress | README, setup, architecture, deployment, security, sharing and release records are maintained. Real product screenshots still need to be captured and added. |
+| Portfolio documentation | Implemented | Core guides and release records are maintained. Production screenshots are captured by the deployment workflow. Terms and privacy pages are part of the application. |
 
 ## External account work
 
@@ -25,7 +25,7 @@ Supabase leaked-password protection is a known Free-plan limitation and is inten
 
 ## Portfolio screenshot capture
 
-No real screenshots are committed yet. Capture the live product, not mockups, at these sizes:
+Production screenshots are committed under `docs/screenshots/` and refreshed by the deployment workflow. The capture set includes desktop and mobile workspace, collections, environments, shared collection, utilities, response inspector, history and landing page. To refresh them, see [SCREENSHOTS.md](SCREENSHOTS.md). Capture the live product, not mockups, at these sizes:
 
 - Desktop workspace: 1440 × 900.
 - Mobile workspace: 390 × 844.
@@ -35,6 +35,6 @@ No real screenshots are committed yet. Capture the live product, not mockups, at
 
 Keep credentials, tokens, private URLs and personal account data out of screenshots.
 
-## Release rule
+## Legal pages\n\nThe application exposes `/terms` and `/privacy`. Both pages are linked from the public landing-page footer and the signed-in workspace footer. Keep the legal copy aligned with actual data handling and third-party infrastructure whenever the product changes.\n\n## Release rule
 
 A green deployment alone does not complete the project. The acceptance checks must pass, external account dependencies must be stated clearly, and documentation must match the deployed architecture. Do not claim universal API compatibility. Multipart browser uploads still depend on the destination's CORS policy.
