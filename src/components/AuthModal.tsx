@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useModalAccessibility } from "../hooks/useModalAccessibility";
 import type { User } from "@supabase/supabase-js";
 import { HiOutlineXMark as X, HiOutlineArrowLeft as ArrowLeft } from "react-icons/hi2";
+import { FcGoogle } from "react-icons/fc";
 import { supabase } from "../lib/supabase";
 
 type Mode = "signin" | "signup" | "verify" | "recovery" | "update";
@@ -16,6 +17,21 @@ export default function AuthModal({ onClose, onAuthenticated, initialMode = "sig
   const [verificationCode, setVerificationCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+
+  async function continueWithGoogle() {
+    if (!supabase) { setMessage("Account services are not configured yet. Please try again later."); return; }
+    setBusy(true); setMessage("");
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin }
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Google sign-in failed.");
+      setBusy(false);
+    }
+  }
 
   async function submit() {
     if (!supabase) { setMessage("Account services are not configured yet. Please try again later."); return; }
@@ -97,6 +113,10 @@ export default function AuthModal({ onClose, onAuthenticated, initialMode = "sig
       {mode !== "recovery" && mode !== "verify" && <><label htmlFor="account-password">{mode === "update" ? "New password" : "Password"}</label><input id="account-password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" onKeyDown={event => event.key === "Enter" && submit()}/></>}
       {mode === "update" && <><label htmlFor="account-confirm-password">Confirm new password</label><input id="account-confirm-password" type="password" autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)} placeholder="Enter the password again" onKeyDown={event => event.key === "Enter" && submit()}/></>}
       {message && <div className="auth-message" role="status">{message}</div>}
+      {(mode === "signin" || mode === "signup") && <>
+        <button className="google-auth-button" disabled={busy} onClick={continueWithGoogle}><FcGoogle size={18}/><span>Continue with Google</span></button>
+        <div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+      </>}
       <button className="send-button modal-submit" disabled={busy} onClick={submit}>{submitLabel}</button>
       {mode === "verify" && <><button className="auth-switch" disabled={busy} onClick={resendCode}>Didn't receive a code? Resend code</button><button className="auth-switch" onClick={() => { setMode("signup"); setVerificationCode(""); setMessage(""); }}><ArrowLeft size={13}/> Change email or details</button></>}
       {mode === "signin" && <button className="auth-switch" onClick={() => { setMode("recovery"); setMessage(""); }}>Forgot your password?</button>}
