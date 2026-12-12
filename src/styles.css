@@ -997,3 +997,63 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Large desktop workspace tuning. Keep the existing mobile/tablet flow intact. */
+@media (min-width: 1440px) {
+  .app .main {
+    max-width: none;
+    padding-inline: clamp(48px, 3.2vw, 88px);
+  }
+
+  .app .workspace-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(440px, .92fr);
+    gap: clamp(22px, 1.8vw, 32px);
+  }
+
+  .app .workspace-grid .response-card {
+    top: 20px;
+  }
+
+  .app .screen-page,
+  .app .history-panel {
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1800px) {
+  .app .main {
+    padding-inline: clamp(72px, 4vw, 104px);
+  }
+
+  .app .workspace-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(480px, .88fr);
+    gap: 32px;
+  }
+}
+
+
+@media (min-width: 1800px) {
+  .landing-header,
+  .landing-hero {
+    max-width: 1600px;
+  }
+
+  .landing-hero {
+    min-height: 760px;
+    grid-template-columns: minmax(0, .9fr) minmax(700px, 1.1fr);
+    gap: clamp(64px, 5vw, 100px);
+  }
+
+  .landing-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .landing-features,
+  .landing-workflow {
+    padding-inline: clamp(72px, 5vw, 112px);
+  }
+}
