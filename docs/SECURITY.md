@@ -44,7 +44,7 @@
 
 The Vercel gateway project is configured for Node.js 22.x. The gateway package and CI workflows require the patched 22.x release line, 22.23.4 or later. Keep the runtime on a patched supported Node.js release and update dependencies through reviewed changes.
 
-## Remaining operational work
+## Privacy and legal information\n\nThe public privacy policy is served at `/privacy` and the terms of service at `/terms`. The privacy policy describes account data, saved workspace content, browser-stored guest data, redacted request history, request forwarding, third-party infrastructure and public collection snapshots. Keep these statements in sync with the implementation and provider configuration.\n\n## Remaining operational work
 
 - Supabase's security advisor reports that leaked-password protection is disabled. The current Supabase organization is on the Free plan, while Supabase documents leaked-password protection as a Pro-and-above feature. This remains a known plan limitation unless the project is upgraded. Keep email confirmation enabled and use strong minimum password requirements.
 - Configure and verify a production SMTP provider before broad public registration and password recovery. Keep email confirmation enabled.
