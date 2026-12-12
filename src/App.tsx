@@ -81,8 +81,8 @@ export default function App() {
   const [publishedSlugs, setPublishedSlugs] = useState<Record<string, string>>({});
   const [mobilePanel, setMobilePanel] = useState<"collections" | "environments" | "history" | "utilities" | null>(null);
   const [showNew, setShowNew] = useState(false);
-  const [showAuth, setShowAuth] = useState(() => window.location.search.includes("password-reset=1"));
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
+  const [showAuth, setShowAuth] = useState(() => window.location.pathname === "/signup" || window.location.pathname === "/login" || window.location.search.includes("password-reset=1"));
+  const [authMode, setAuthMode] = useState<"signin" | "signup">(() => window.location.pathname === "/signup" ? "signup" : "signin");
   const [activeUtility, setActiveUtility] = useState<string | null>(null);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [accountId, setAccountId] = useState<string | null>(null);
@@ -232,7 +232,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onPopState = () => { setCurrentPage(pageFromPath(window.location.pathname)); setMenuOpen(false); };
+    const onPopState = () => { const path = window.location.pathname; setCurrentPage(pageFromPath(path)); setMenuOpen(false); if (path === "/signup" || path === "/login") { setAuthMode(path === "/signup" ? "signup" : "signin"); setShowAuth(true); } else if (!path.startsWith("/share/") && path !== "/terms" && path !== "/privacy" && !window.location.search.includes("password-reset=1")) { setShowAuth(false); } };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -731,7 +731,7 @@ export default function App() {
   if (shareSlug) return <><SharedCollectionPage slug={shareSlug} onImport={(name, rows) => { if (!accountId) { setAuthMode("signin"); setShowAuth(true); return; } void importSharedCollection(name, rows as unknown as Array<Record<string, unknown>>); }} />{showAuth && <AuthModal initialMode="signin" onClose={() => setShowAuth(false)} onAuthenticated={user => { setAccountEmail(user.email ?? null); setAccountId(user.id); }} />}</>;
   if (!authReady) return <div className="auth-loading" role="status">Preparing your workspace...</div>;
   if (legalPage) return <LegalPage page={legalPage} />;
-  if (!accountId) return <><LandingPage onGetStarted={() => { setAuthMode("signup"); setShowAuth(true); }} onSignIn={() => { setAuthMode("signin"); setShowAuth(true); }}/>{showAuth && <AuthModal initialMode={window.location.search.includes("password-reset=1") ? "update" : authMode} onClose={() => { setShowAuth(false); if (window.location.search.includes("password-reset=1")) window.history.replaceState({}, "", window.location.pathname); }} onAuthenticated={user => { setAccountEmail(user.email ?? null); setAccountId(user.id); void syncCloudCollections(user.id); void syncCloudEnvironments(user.id); void syncCloudHistory(user.id); }} />}</>;
+  if (!accountId) return <><LandingPage onGetStarted={() => { window.history.pushState({}, "", "/signup"); setAuthMode("signup"); setShowAuth(true); }} onSignIn={() => { window.history.pushState({}, "", "/login"); setAuthMode("signin"); setShowAuth(true); }}/>{showAuth && <AuthModal initialMode={window.location.search.includes("password-reset=1") ? "update" : authMode} onClose={() => { setShowAuth(false); if (window.location.search.includes("password-reset=1")) window.history.replaceState({}, "", "/"); else if (window.location.pathname === "/signup" || window.location.pathname === "/login") window.history.pushState({}, "", "/"); }} onAuthenticated={user => { setAccountEmail(user.email ?? null); setAccountId(user.id); void syncCloudCollections(user.id); void syncCloudEnvironments(user.id); void syncCloudHistory(user.id); }} />}</>;
 
   return <div className={dark ? "app dark app-enter" : "app light app-enter"}>
     <a className="skip-link" href="#request-workspace">Skip to workspace</a>
