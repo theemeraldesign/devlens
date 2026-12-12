@@ -53,12 +53,12 @@ The password recovery flow depends on the redirect URL being on the allow list. 
 
 Supabase's default SMTP service is for development only. It sends only to authorised team addresses and has a low sending limit. Production SMTP remains pending Brevo sender-domain verification and authenticated SMTP credentials. After verification, configure Supabase custom SMTP, confirm SPF/DKIM/DMARC, then test account confirmation and password recovery. Keep email confirmation enabled. Do not treat production email delivery as complete before those tests pass.
 
-## Deploy and verify
+## Public legal pages\n\nThe React application serves `/terms` and `/privacy` as public routes. Verify both paths after deployment, including direct navigation and refresh. The links appear in the landing-page and signed-in workspace footers. Keep the legal text in `src/components/LegalPage.tsx` aligned with actual product behavior and data flows.\n\n## Deploy and verify
 
 1. Push reviewed changes to `main`.
 2. GitHub Actions runs CI and the Cloudflare deployment workflow.
 3. The deployment workflow builds and deploys the Worker and static assets.
-4. It probes the production app routes and the Vercel gateway.
+4. It probes the production app routes and the Vercel gateway. Confirm `/terms` and `/privacy` load directly after deployment.
 5. It installs Chromium and runs authenticated Playwright tests against `https://devlens.cc.cd`.
 6. Confirm both the CI and deployment workflow runs are green.
 
