@@ -75,7 +75,7 @@ try {
   await collection.waitFor({ state: "visible" });
   await screenshot("collections-desktop");
 
-  await page.getByRole("button", { name: "DevLens home" }).click();
+  await page.goto(baseURL, { waitUntil: "networkidle" });
   const previouslyPublished = page.getByRole("button", { name: "Unpublish DevLens Demo API" });
   if (await previouslyPublished.count()) {
     page.once("dialog", dialog => dialog.accept());
@@ -98,7 +98,7 @@ try {
   await shared.getByRole("heading", { name: "DevLens Demo API", exact: true }).waitFor();
   await shared.screenshot({ path: `${output}/shared-collection.png`, fullPage: false, animations: "disabled" });
   await shared.close();
-  await page.getByRole("button", { name: "DevLens home" }).click();
+  await page.goto(baseURL, { waitUntil: "networkidle" });
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Unpublish DevLens Demo API" }).click();
 
