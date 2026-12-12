@@ -1076,3 +1076,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .legal-footer{max-width:1080px;margin:auto;border-top:1px solid var(--legal-line);padding:22px 0 28px;color:var(--legal-muted);font-size:11px}.legal-footer a{color:var(--legal-muted)}
 .footer-legal{display:flex;gap:14px}.footer-legal a{color:var(--muted);text-decoration:none}.footer-legal a:hover{color:var(--text)}
 @media(max-width:600px){.legal-page{padding:0 18px}.legal-header{height:64px}.legal-content{padding:48px 0 64px}.legal-content p,.legal-content li{font-size:13px}.footer-legal{width:100%;order:4}}
+
+
+.google-auth-button{width:100%;min-height:44px;margin-top:17px;border:1px solid var(--border,#303743);border-radius:9px;background:var(--surface,#171d26);color:var(--text,#edf1f7);display:flex;align-items:center;justify-content:center;gap:11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .18s,background .18s}
+.google-auth-button:hover:not(:disabled){border-color:var(--muted,#687486);background:var(--surface-hover,#202834)}
+.google-auth-button:disabled{opacity:.55;cursor:wait}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0 4px;color:var(--muted,#8994a3);font-size:9px;letter-spacing:1.1px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--border,#303743)}
