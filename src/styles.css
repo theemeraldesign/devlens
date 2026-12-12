@@ -1037,13 +1037,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 @media (min-width: 1800px) {
   .landing-header,
-  .landing-hero,
-  .landing-strip,
-  .landing-features,
-  .landing-workflow,
-  .landing-security,
-  .landing-final,
-  .landing-footer {
+  .landing-hero {
     max-width: 1600px;
   }
 
