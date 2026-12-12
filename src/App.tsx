@@ -12,6 +12,7 @@ import EnvironmentModal from "./components/EnvironmentModal";
 import CollectionModal from "./components/CollectionModal";
 import SharedCollectionPage from "./components/SharedCollectionPage";
 import LandingPage from "./components/LandingPage";
+import LegalPage from "./components/LegalPage";
 
 const uid = () => crypto.randomUUID();
 const starterHeaders: HeaderPair[] = [{ id: uid(), key: "Accept", value: "application/json", enabled: true }];
@@ -728,6 +729,7 @@ export default function App() {
   if (shareSlug && !authReady) return <div className="auth-loading" role="status">Preparing your shared collection...</div>;
   if (shareSlug) return <><SharedCollectionPage slug={shareSlug} onImport={(name, rows) => { if (!accountId) { setAuthMode("signin"); setShowAuth(true); return; } void importSharedCollection(name, rows as unknown as Array<Record<string, unknown>>); }} />{showAuth && <AuthModal initialMode="signin" onClose={() => setShowAuth(false)} onAuthenticated={user => { setAccountEmail(user.email ?? null); setAccountId(user.id); }} />}</>;
   if (!authReady) return <div className="auth-loading" role="status">Preparing your workspace...</div>;
+  if (legalPage) return <LegalPage page={legalPage} />;
   if (!accountId) return <><LandingPage onGetStarted={() => { setAuthMode("signup"); setShowAuth(true); }} onSignIn={() => { setAuthMode("signin"); setShowAuth(true); }}/>{showAuth && <AuthModal initialMode={window.location.search.includes("password-reset=1") ? "update" : authMode} onClose={() => { setShowAuth(false); if (window.location.search.includes("password-reset=1")) window.history.replaceState({}, "", window.location.pathname); }} onAuthenticated={user => { setAccountEmail(user.email ?? null); setAccountId(user.id); void syncCloudCollections(user.id); void syncCloudEnvironments(user.id); void syncCloudHistory(user.id); }} />}</>;
 
   return <div className={dark ? "app dark app-enter" : "app light app-enter"}>
@@ -816,7 +818,7 @@ export default function App() {
         <div className="tool-card-grid">{[["JSON formatter","Format and validate JSON","{}"],["JSON diff","Compare two JSON documents","⇄"],["XML formatter","Indent and inspect XML","</>"],["JWT inspector","Decode JWT header and payload","JWT"],["Base64 encode","Encode text to Base64","64"],["Base64 decode","Decode Base64 text","↙"],["URL encode","Encode URL components","%"],["URL decode","Decode URL components","↗"],["UUID generator","Generate random UUIDs","ID"],["cURL importer","Import a cURL command","$"],["cURL exporter","Export a request as cURL","⌘"]].map(([name,desc,mark])=><button className="tool-card" key={name} onClick={()=>setActiveUtility(name)}><span>{mark}</span><b>{name}</b><small>{desc}</small><ChevronRight size={15}/></button>)}</div>
       </section>}
 
-      <footer className="footer"><span>DEVLENS <span>·</span> SEE YOUR APIS CLEARLY</span><span>Built for developers. Open source and privacy-first.</span><a href="https://github.com/theemeraldesign/devlens" target="_blank" rel="noreferrer">GitHub <ExternalLink size={12}/></a></footer>
+      <footer className="footer"><span>DEVLENS <span>·</span> SEE YOUR APIS CLEARLY</span><span>Built for developers. Open source and privacy-first.</span><nav className="footer-legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav><a href="https://github.com/theemeraldesign/devlens" target="_blank" rel="noreferrer">GitHub <ExternalLink size={12}/></a></footer>
     </main>
 
     {mobilePanel && <div className="mobile-panel" role="region" aria-label="Mobile workspace menu">
