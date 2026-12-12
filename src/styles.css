@@ -1033,3 +1033,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     gap: 32px;
   }
 }
+
+
+@media (min-width: 1800px) {
+  .landing-header,
+  .landing-hero,
+  .landing-strip,
+  .landing-features,
+  .landing-workflow,
+  .landing-security,
+  .landing-final,
+  .landing-footer {
+    max-width: 1600px;
+  }
+
+  .landing-hero {
+    min-height: 760px;
+    grid-template-columns: minmax(0, .9fr) minmax(700px, 1.1fr);
+    gap: clamp(64px, 5vw, 100px);
+  }
+
+  .landing-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .landing-features,
+  .landing-workflow {
+    padding-inline: clamp(72px, 5vw, 112px);
+  }
+}
