@@ -62,11 +62,11 @@ For a separate development project:
 4. Apply the migrations to the development project.
 5. Deploy the `publish-collection` Edge Function.
 6. Configure the Auth Site URL and allowed redirect URLs for the local and deployed app origins.
-7. Keep email confirmation enabled and configure a verified SMTP provider before relying on production confirmation or recovery emails.
+7. Enable Google under Authentication → Sign In / Providers → Google. Create a Google OAuth Web client in Google Cloud Console, add `https://devlens.cc.cd` and `http://localhost:5173` as authorised JavaScript origins, and add the Supabase callback URL shown on the Google provider page as an authorised redirect URI. Paste the Google Client ID and Client Secret into Supabase and enable the provider.\n8. Add `https://devlens.cc.cd/` and `http://localhost:5173/` to Supabase Authentication → URL Configuration → Redirect URLs.\n9. Keep email confirmation enabled and configure a verified SMTP provider before relying on production confirmation or recovery emails.
 
 The production database currently has all ten repository migrations applied. Do not run schema changes against production without reviewing the SQL and the target project first.
 
-## Checks
+## Google OAuth setup\n\nThe auth modal offers Google sign-up and sign-in through Supabase OAuth. The application code is ready, but Google OAuth remains inactive until the provider is enabled and configured in the Supabase Dashboard with credentials from Google Cloud Console. Never commit the OAuth client secret. Follow the provider setup above and the [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).\n\n## Checks
 
 Run the application checks from the repository root:
 
