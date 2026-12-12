@@ -6,8 +6,8 @@
 - Production origin: https://devlens.cc.cd
 - Source repository: https://github.com/theemeraldesign/devlens
 - Production branch: `main`
-- Release verification date: 19 November 2026
-- Verified source commit: `3e07840dc86ee5c386fb9835324a6db1eedaf7ca`
+- Last production verification date: 12 December 2026
+- Last verified production source commit: `fb8de81f9f57c56c0946c1670aab45672714b4ce`
 
 ## Included capabilities
 
@@ -23,10 +23,10 @@
 
 ## Production verification record
 
-The latest release verification recorded:
+The latest recorded production verification (before the subsequent legal-page and documentation edits) recorded:
 
-- GitHub CI workflow: [run 44528844923](https://github.com/theemeraldesign/devlens/actions/runs/44528844923), successful.
-- Cloudflare deployment workflow: [run 44528844870](https://github.com/theemeraldesign/devlens/actions/runs/44528844870), successful.
+- GitHub CI workflow: [run 48963766520](https://github.com/theemeraldesign/devlens/actions/runs/44528844923), successful.
+- Cloudflare deployment workflow: [run 48963766527](https://github.com/theemeraldesign/devlens/actions/runs/44528844870), successful.
 - TypeScript check and production build: passed.
 - Unit tests: 69 passed.
 - Gateway security tests: 7 passed.
@@ -40,14 +40,14 @@ The latest release verification recorded:
 
 - Production SMTP is not complete until the Brevo sender domain and credentials are verified and Supabase custom SMTP is configured. Confirmation and recovery email delivery must be checked after verification.
 - Multipart file uploads use the browser path and require the destination API to allow CORS from the DevLens origin.
-- Real product screenshots have not yet been captured for the portfolio. Do not substitute generated mockups for screenshots of the deployed application.
+- Production portfolio screenshots are committed under `docs/screenshots/` and refreshed by the deployment workflow. Do not substitute generated mockups for screenshots of the deployed application.
 - Automated responsive and interaction checks do not replace a manual visual review at the target desktop and mobile sizes.
 
-## Related documentation
+## Current working-tree changes\n\nTerms and privacy pages and their footer links were added after the verified production commit above. These changes require CI, deployment, and production smoke tests before they are recorded as production-verified.\n\n## Related documentation
 
 - [Setup guide](SETUP.md)
 - [Architecture](ARCHITECTURE.md)
 - [Deployment](DEPLOYMENT.md)
 - [Security model](SECURITY.md)
 - [Public sharing](SHARING.md)
-- [Completion roadmap](ROADMAP.md)
+- [Completion roadmap](ROADMAP.md)\n- [Terms of service](https://devlens.cc.cd/terms)\n- [Privacy policy](https://devlens.cc.cd/privacy)
