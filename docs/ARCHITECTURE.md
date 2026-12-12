@@ -2,9 +2,9 @@
 
 ## Product boundary
 
-DevLens is an account-based API workspace. Visitors see the public landing page. Registration and sign-in use Supabase Auth. The request workspace is available after authentication.
+DevLens supports a local guest workspace and signed-in accounts. Visitors can start in the guest workspace and use Supabase Auth to create an account or sign in. Signed-in workspace data syncs to owner-scoped Supabase tables.
 
-Legacy guest collections and environments remain in browser storage under versioned keys. After sign-in, DevLens offers an explicit import. It does not silently upload local data.
+Guest collections, environments and request history are stored in browser storage. After sign-in, DevLens offers an explicit import for guest collections and environments. It does not silently upload local data.
 
 ## Runtime topology
 
@@ -12,7 +12,7 @@ Legacy guest collections and environments remain in browser storage under versio
 Browser
   ├── Public landing page
   ├── Supabase Auth
-  ├── Account workspace
+  ├── Guest workspace (browser storage)\n  ├── Account workspace
   │    ├── Collections and saved requests
   │    ├── Environments
   │    ├── Redacted request history
@@ -79,7 +79,7 @@ Current limits:
 
 The browser upload path is intentionally separate because File objects are not sent through the JSON gateway. It does not bypass the target API's CORS policy.
 
-## Client and deployment
+## Public information pages\n\nThe application serves the public landing page, `/terms` and `/privacy` without requiring an account. The legal pages are linked from both public and signed-in footers.\n\n## Client and deployment
 
 - React, Vite and TypeScript serve the application.
 - Cloudflare Worker Static Assets host the web app and same-origin Worker routes.
